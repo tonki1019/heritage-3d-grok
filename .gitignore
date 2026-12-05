@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.hypothesis/
+.venv/
+venv/
+.env
+data/
+*.3mf
+*.stl
+*.obj
+*.log
+*.png
+*.jpg
+.DS_Store
+Thumbs.db

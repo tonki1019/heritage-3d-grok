@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>원형 보존 변환 — 문화유산 도면을 실용 도구로</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="mast">
+      <p class="seal">원형 보존</p>
+      <h1>문화유산 도면 변환</h1>
+      <p class="lede">
+        불상·어좌 같은 원본 메시는 한 바이트도 고치지 않습니다.
+        소켓형 실용 스탠드만 새로 만들고, Grok이 도면을 판독한 뒤 쓰임새를 제안합니다.
+        이 페이지는 <strong>http://127.0.0.1:18787</strong> 에서 열어야 변환이 됩니다.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel upload-panel">
+        <form id="convert-form" action="#" method="post">
+        <label class="drop" for="file">
+          <input id="file" name="file" type="file" accept=".3mf,.stl,.obj" />
+          <strong>도면 올리기</strong>
+          <span>.3mf / .stl / .obj — 올리면 이 페이지에서 판독합니다. 바로 저장되지 않습니다.</span>
+          <em id="filename">선택된 파일 없음</em>
+        </label>
+        <button id="convert" type="button">변환</button>
+        </form>
+        <div id="progress" class="progress" hidden>
+          <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+          <p id="progress-label">0% — 대기</p>
+        </div>
+        <p id="status" class="status" hidden></p>
+      </section>
+
+      <section id="result" class="panel result-panel" hidden>
+        <h2>Grok 판독 · 실용 제안</h2>
+        <pre id="analysis"></pre>
+        <dl id="metrics" class="metrics"></dl>
+        <p class="preview-hint">결과는 아래 글과 수치로 이 화면에 남습니다. 파일은 버튼을 눌렀을 때만 저장됩니다.</p>
+        <div class="downloads">
+          <button id="dl-converted" type="button">변환 도면 받기</button>
+          <button id="dl-original" type="button">원본 보존본 받기</button>
+        </div>
+        <p class="note">
+          변환 도면은 <em>원본 메시 + 소켓 스탠드(휴대폰 거치)</em> 두 파트입니다.
+          원본은 리메시·절단·스케일 없이 그대로입니다. MakerWorld / Printables에
+          올릴 때는 원본 출처와 문화유산 이용 조건을 함께 적으세요.
+        </p>
+
+        <section class="mw-panel" id="mw-panel">
+          <h2>MakerWorld 자동 업로드</h2>
+          <p class="preview-hint">변환된 도면을 패키지로 만들고 MakerWorld에 초안 업로드를 시도합니다. 로그인 토큰이 없으면 성공으로 위장하지 않습니다.</p>
+          <label class="chat-label" for="mw-title">제목</label>
+          <input id="mw-title" type="text" value="문화유산 원형 보존 실용 스탠드" />
+          <label class="chat-label" for="mw-description">설명</label>
+          <textarea id="mw-description" rows="3">원본 유물 메시는 수정하지 않았습니다. 소켓 스탠드와 거치 부분만 추가된 실용 도구입니다. 문화유산 출처를 표기하고, 실물 복제 판매 시 별도 허가가 필요할 수 있습니다.</textarea>
+          <label class="chat-label" for="mw-type">업로드 유형</label>
+          <select id="mw-type">
+            <option value="remix" selected>Remix (원본 유물 기반 실용 도구)</option>
+            <option value="original">Original</option>
+          </select>
+          <label class="chat-label" for="mw-photos">실제 출력 사진</label>
+          <input id="mw-photos" type="file" accept=".jpg,.jpeg,.png,.webp" multiple />
+          <label class="chat-label" for="mw-token">MakerWorld / Bambu 토큰 (선택, 크롬 로그인 대신)</label>
+          <input id="mw-token" type="password" autocomplete="off" placeholder="비워 두면 로그인된 로컬 크롬 탭으로 올립니다" />
+          <button id="mw-upload" type="button">MakerWorld에 올리기</button>
+          <pre id="mw-result" hidden></pre>
+        </section>
+
+        <section class="chat-panel" id="chat-panel">
+          <h2>도면 수정 대화</h2>
+          <p class="preview-hint">원본 유물은 건드리지 않고, 스탠드·소켓·거치만 고칩니다.</p>
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form">
+            <label class="chat-label" for="chat-input">수정 요청</label>
+            <textarea id="chat-input" rows="3" placeholder="예: 스탠드를 더 높게, 펜꽂이 추가, 휴대폰 거치는 빼 주세요"></textarea>
+            <button id="chat-send" type="submit">수정 요청</button>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
